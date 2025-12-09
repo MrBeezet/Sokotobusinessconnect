@@ -4,49 +4,702 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sokoto Business Connect</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        /* === Root Variables === */
+:root {
+  --primary: #062a4a;
+  --secondary: #2b7a4b;
+  --accent: #ffbf00;
+  --text: #0f1724;
+  --muted: #6b7280;
+  --light: #f5f5f5;
+  --white: #ffffff;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --radius: 8px;
+  --transition: 0.2s ease;
+}
+
+/* === Global Styles === */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding-bottom: 120px;
+}
+
+/* === Container === */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* === Header === */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  color: var(--white);
+  box-shadow: var(--shadow);
+  padding: 12px 0;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.branding {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 0 0 auto;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.site-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.site-title a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+/* === Navigation === */
+.main-nav {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-button {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--transition);
+  display: inline-block;
+}
+
+.nav-button:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.nav-button.is-current {
+  background: var(--accent);
+  color: var(--primary);
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(255, 191, 0, 0.2);
+}
+
+/* === Main Content === */
+main {
+  padding: 0;
+}
+
+/* === Hero Section === */
+.hero {
+  background: linear-gradient(135deg, rgba(6, 42, 74, 0.9), rgba(43, 122, 75, 0.9));
+  color: var(--white);
+  padding: 60px 16px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0 0 16px;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: 1.05rem;
+  margin: 0;
+  opacity: 0.95;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* === Shop Intro (Search Section) === */
+.shop-intro {
+  padding: 24px 16px;
+  background: var(--light);
+}
+
+.search-wrap {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.search-bar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: var(--white);
+  border-radius: 999px;
+  padding: 10px 16px;
+  box-shadow: var(--shadow);
+}
+
+.search-bar input {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 0.95rem;
+  width: 100%;
+  outline: none;
+  color: var(--text);
+}
+
+.search-bar input::placeholder {
+  color: var(--muted);
+}
+
+.search-count {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+// (inside <style> tag)
+
+/* === Featured Products === */
+.featured-products {
+  padding: 40px 16px;
+}
+
+.featured-products h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 0 0 28px;
+  text-align: center;
+  letter-spacing: -0.3px;
+}
+
+/* === Featured Section === */
+.featured-section {
+  padding: 32px 16px;
+  background: var(--light);
+}
+
+.products-block {
+  max-width: 1200px;
+  margin: 0 auto 40px;
+}
+
+.products-block h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0 0 20px;
+  text-align: center;
+}
+
+/* === Products Grid === */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Mobile: 2 columns */
+@media (max-width: 639px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
+
+/* Tablet: 3 columns */
+@media (min-width: 640px) and (max-width: 999px) {
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Desktop: 4 columns */
+@media (min-width: 1000px) and (max-width: 1399px) {
+  .products-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Wide desktop: 5 columns */
+@media (min-width: 1400px) {
+  .products-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Product Card */
+.product-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Thumbnail */
+.product-thumb {
+  width: 100%;
+  height: 100px;
+  background: var(--light);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Meta */
+.product-meta {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 4px;
+}
+
+.product-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.product-desc {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin: 0;
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Bottom row */
+.product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.product-price {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--accent);
+  background: rgba(255, 191, 0, 0.08);
+  padding: 3px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Order Button */
+.order-button {
+  background: linear-gradient(90deg, var(--accent), #ffc700);
+  color: var(--primary);
+  border: none;
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 0.7rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--transition);
+  display: inline-block;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.order-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(255, 191, 0, 0.2);
+}
+/* Optional: adjust padding / font-size for small screens slightly */
+@media (max-width: 600px) {
+  .product-title {
+    font-size: 0.95rem;
+  }
+  .product-price {
+    font-size: 0.85rem;
+  }
+  .order-button {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+}
+
+.order-button {
+  background: linear-gradient(90deg, var(--accent), #ffc700);
+  color: var(--primary);
+  border: none;
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 0.7rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--transition);
+  display: inline-block;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.order-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(255, 191, 0, 0.2);
+}
+
+.order-button:active {
+  transform: translateY(0);
+}
+/* === CTA Section === */
+.hero-cta {
+  background: linear-gradient(135deg, rgba(43, 122, 75, 0.1), rgba(6, 42, 74, 0.05));
+  padding: 40px 16px;
+  text-align: center;
+  margin: 20px 0;
+}
+
+.hero-cta h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 0 0 12px;
+}
+
+.hero-cta p {
+  font-size: 1rem;
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+.cta-button {
+  background: linear-gradient(90deg, var(--accent), #ffc700);
+  color: var(--primary);
+  border: none;
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--transition);
+  display: inline-block;
+  box-shadow: 0 6px 16px rgba(255, 191, 0, 0.15);
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(255, 191, 0, 0.25);
+}
+
+/* === Social Share === */
+.social-share {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+
+.social-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: 600;
+  transition: all var(--transition);
+  box-shadow: var(--shadow);
+  border: none;
+  cursor: pointer;
+}
+
+.social-btn.whatsapp {
+  background: #25d366;
+  color: var(--white);
+}
+
+.social-btn.whatsapp:hover {
+  transform: scale(1.12) translateY(-2px);
+  box-shadow: 0 8px 16px rgba(37, 211, 102, 0.25);
+}
+
+.social-btn.instagram {
+  background: linear-gradient(135deg, #feda75, #fa7e1e, #d92e7f);
+  color: var(--white);
+}
+
+.social-btn.instagram:hover {
+  transform: scale(1.12) translateY(-2px);
+  box-shadow: 0 8px 16px rgba(217, 46, 127, 0.25);
+}
+
+.social-btn.facebook {
+  background: #1877f2;
+  color: var(--white);
+}
+
+.social-btn.facebook:hover {
+  transform: scale(1.12) translateY(-2px);
+  box-shadow: 0 8px 16px rgba(24, 119, 242, 0.25);
+}
+
+.social-btn.twitter {
+  background: #1da1f2;
+  color: var(--white);
+}
+
+.social-btn.twitter:hover {
+  transform: scale(1.12) translateY(-2px);
+  box-shadow: 0 8px 16px rgba(29, 161, 242, 0.25);
+}
+
+/* === Footer === */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  color: var(--white);
+  padding: 0px 16px;
+  text-align: center;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 99;
+}
+
+.footer-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.footer-content p {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.footer-links {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+/* --- Featured Products Section --- */
+.featured-section {
+  padding: 14px 6px;
+  background: var(--light);
+}
+    </style>
+
 </head>
 <body>
-    <header class="site-header">
-        <div class="container header-inner">
+
+<header class="site-header">
+    <div class="container header-inner">
+        <div class="branding">
+            <a class="brand" href="index.html" aria-label="Sokoto Business Connect home">
+                <img src="assets/images/Alexander.png" alt="Sokoto Business Connect logo">
+            </a>
             <h1 class="site-title"><a href="index.html">Sokoto Business Connect</a></h1>
-            <nav class="main-nav" aria-label="Primary">
-                <a class="nav-button" href="index.html">Home</a>
-                <a class="nav-button" href="shop.html">Shop</a>
-                <a class="nav-button is-current" href="product.html" aria-current="page">Product</a>
-                <a class="nav-button" href="about.html">About</a>
-            </nav>
         </div>
-    </header>
-    <main>
-        <section class="hero">
-            <h1>Welcome to Sokoto Business Connect</h1>
+        <nav class="main-nav" aria-label="Primary">
+            <a class="nav-button is-current" href="index.html" aria-current="page">Home</a>
+            <a class="nav-button" href="shop.html">Shop</a>
+            <a class="nav-button" href="product.html">Product</a>
+            <a class="nav-button" href="about.html">About</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Welcome back, shop with passion and purpose</h1>
+            <h2></h2>
             <p>Your one-stop marketplace for local vendors in Sokoto State, Nigeria.</p>
-        </section>
-        <section class="featured-products">
-            <h2>Featured Products</h2>
-            <div class="product-list">
-                <!-- Product cards will be dynamically inserted here -->
-            </div>
-        </section>
-        <div>
-        <section class="hero-cta">
-  <h2>Ready to Shop?</h2>
-  <p>Browse our curated selection of local Sokoto products.</p>
-  <a href="shop.html" class="cta-button">Shop Now</a>
-</section>
         </div>
-    </main>
-   <footer>
+    </section>
+
+    <!-- Search Bar -->
+    <section class="shop-intro">
+        <div class="container">
+            <div class="search-wrap">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search products..." aria-label="Search products">
+                </div>
+                <span class="search-count">0 shown</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-section">
+  <!-- Popular Items -->
+  <div class="products-block">
+    <h2>POPULAR ITEMS</h2>
+    <div class="products-grid">
+      <!-- Example product card -->
+      <article class="product-card">
+        <div class="product-thumb">
+          <img src="assets/images/Alexander.png" alt="Product 1">
+        </div>
+        <div class="product-meta">
+          <h3 class="product-title">Product 1</h3>
+          <p class="product-desc">Short description of product 1.</p>
+          <div class="product-bottom">
+            <div class="product-price">₦5,000</div>
+            <a href="https://wa.me/234xxxxxxxxxx" class="order-button" target="_blank">Order via WhatsApp</a>
+          </div>
+        </div>
+      </article>
+      <!-- repeat product-card for more items -->
+    </div>
+  </div>
+
+  <!-- New Arrivals -->
+  <div class="products-block">
+    <h2>NEW ARRIVALS</h2>
+    <div class="products-grid">
+      <!-- Product cards here -->
+    </div>
+  </div>
+
+  <!-- Best Sellers -->
+  <div class="products-block">
+    <h2>BEST SELLERS</h2>
+    <div class="products-grid">
+      <!-- Product cards here -->
+    </div>
+  </div>
+</section>
+
+    <!-- Call to Action -->
+    <section class="hero-cta">
+        <div class="container">
+            <h2>Ready to Shop?</h2>
+            <p>Browse our curated selection of local Sokoto products.</p>
+            <a href="shop.html" class="cta-button">Shop Now</a>
+        </div>
+    </section>
+</main>
+
+<footer>
     <div class="footer-content">
         <p>&copy; 2026 Sokoto Business Connect. All rights reserved.</p>
         <ul class="footer-links">
             <li><a href="about.html">About Us</a></li>
             <li><a href="shop.html">Shop</a></li>
-            <li><a href="index.html">Home</a></li>
+            <li><a href="https://wa.me/2348148475745" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">WhatsApp</a></li>
         </ul>
     </div>
 </footer>
-    <script src="assets/js/script.js"></script>
+
+<script src="assets/js/script.js"></script>
 </body>
 </html>

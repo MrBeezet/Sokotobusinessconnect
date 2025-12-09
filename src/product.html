@@ -8,27 +8,45 @@
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    <header class="site-header">
-        <div class="container header-inner">
+   
+<header class="site-header">
+    <div class="container header-inner">
+        <div class="branding">
+            <a class="brand" href="index.html" aria-label="Sokoto Business Connect home">
+                <img src="assets/images/Alexander.png" alt="Sokoto Business Connect logo">
+            </a>
             <h1 class="site-title"><a href="index.html">Sokoto Business Connect</a></h1>
-            <nav class="main-nav" aria-label="Primary">
-                <a class="nav-button" href="index.html">Home</a>
-                <a class="nav-button" href="shop.html">Shop</a>
-                <a class="nav-button is-current" href="product.html" aria-current="page">Product</a>
-                <a class="nav-button" href="about.html">About</a>
-            </nav>
         </div>
-    </header>
+        <nav class="main-nav" aria-label="Primary">
+            <a class="nav-button" href="index.html">Home</a>
+            <a class="nav-button" href="shop.html">Shop</a>
+            <a class="nav-button is-current" href="product.html" aria-current="page">Product</a>
+            <a class="nav-button" href="about.html">About</a>
+        </nav>
+    </div>
+</header>
 
     <main>
-        <section class="product-detail">
-            <h1 id="product-title">Product Title</h1>
-            <img id="product-image" src="path/to/image.jpg" alt="Product Image">
-            <p id="product-description">Full product description goes here.</p>
-            <p id="product-price">Price: ₦XX.XX</p>
-            <p id="delivery-info">Delivery information goes here.</p>
-            <a id="whatsapp-order" href="#" class="order-button">Order via WhatsApp</a>
+         <section class="product-list" id="product-list">
+            <!-- Sample Product Card -->
+             <section class="product-list" id="product-list">
+            <!-- SBConnect Product Card -->
+            <article class="product-card" data-name="SBConnect" data-desc="Your one stop shop for anything purchase">
+                <div class="product-thumb">
+                    <img src="assets/images/Alexander.png" alt="SBConnect" class="product-image">
+                </div>
+                <div class="product-meta">
+                    <h2 class="product-title">SBConnect</h2>
+                    <p class="product-desc">Your one stop shop for anything purchase</p>
+                    <div class="product-bottom">
+                        <div class="product-price">₦1,000</div>
+                        <a href="https://chat.whatsapp.com/K9Iw2hQj4Yc0BOnNlKP8QB" class="order-button" target="_blank" rel="noopener noreferrer">Order via WhatsApp</a>
+                    </div>
+                </div>
+            </article>
+            <!-- More product cards will be dynamically generated here -->
         </section>
+
     </main>
 
    <footer>
